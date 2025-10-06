@@ -75,4 +75,4 @@ notify-if-nix-on-path: false
 nix:
   packages:
     - zlib
-  enable: true
+  enable: false
