@@ -18,3 +18,4 @@ devenv.local.nix
 dist-newstyle
 advent-exe.prof
 advent-exe.hp
+advent-test.prof
