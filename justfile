@@ -19,7 +19,7 @@ solve year day: build
     @{{advent-exe}} solve {{year}} {{day}}
 
 test year day: build
-    @stack test
+    @stack test --profile
     @{{advent-exe}} test {{year}} {{day}}
 
 tests: build
