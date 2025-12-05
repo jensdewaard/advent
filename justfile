@@ -1,5 +1,5 @@
-advent-exe:=".stack-work/dist/x86_64-linux/ghc-9.6.6/build/advent-exe/advent-exe"
-advent-test:=".stack-work/dist/x86_64-linux/ghc-9.6.6/build/advent-test/advent-test"
+advent-exe:=".stack-work/dist/x86_64-linux-tinfo6/ghc-9.6.6/build/advent-exe/advent-exe"
+advent-test:=".stack-work/dist/x86_64-linux-tinfo6/ghc-9.6.6/build/advent-test/advent-test"
 
 default: build
 
