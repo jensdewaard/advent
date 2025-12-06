@@ -7,7 +7,7 @@ import Text.ParserCombinators.Parsec (Parser, char, sepEndBy1, newline, (<|>))
 solutionA :: String -> String
 solutionA = solve parser (foldl rot (0,50) >>> fst)
 solutionB :: String -> String
-solutionB = solve parser (scanl rot2 (0,50) )
+solutionB = solve parser (foldl rot2 (0,50) >>> fst)
 -- 6189 too low
 -- 6312 too high
 
@@ -23,7 +23,9 @@ rot2 (a,b) n = (a + x, y) where
 
 clicks :: Int -> Int -> Int
 clicks b n
+        | n > 0 && (b + n) `mod` 100 == 0 = (b + n) `div` 100 - 1
         | n > 0                           = (b + n) `div` 100
+        | n < 0 && b == 0 && (b + n) `mod` 100 /= 0 = abs ((b + n) `div` 100) - 1
         | n < 0 && (b + n) == 0           = (b + n) `div` 100
         | n < 0 && (b + n) `mod` 100 == 0 = abs $ (b + n) `div` 100
         | n < 0                           = abs $ (b + n) `div` 100

@@ -57,6 +57,10 @@ ghc-options:
 - -Wmissing-export-lists
 - -Wmissing-home-modules
 - -Wredundant-constraints
+- -fprint-potential-instances
+- -threaded
+- -rtsopts
+- -with-rtsopts=-N
 
 library:
   source-dirs: src
@@ -68,10 +72,6 @@ executables:
   advent-exe:
     main:                Main.hs
     source-dirs:         app
-    ghc-options:
-    - -threaded
-    - -rtsopts
-    - -with-rtsopts=-N
     dependencies:
     - advent
 
@@ -79,9 +79,8 @@ tests:
   advent-test:
     main:                Spec.hs
     source-dirs:         test
-    ghc-options:
-    - -threaded
-    - -rtsopts
-    - -with-rtsopts=-N
     dependencies:
     - advent
+    - test-framework
+    - test-framework-hunit
+    - test-framework-quickcheck2

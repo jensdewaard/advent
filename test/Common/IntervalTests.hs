@@ -1,16 +1,18 @@
 {-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
-module Common.IntervalTests (runTests) where
+module Common.IntervalTests (tests) where
 
 import Common.Interval
 import qualified Common.Interval as I
 import Data.Proxy (Proxy (Proxy))
 import Test.HUnit
+import Test.Common (lawsToTestGroup)
 import Test.QuickCheck
 import Test.QuickCheck.Classes
+import Test.Framework.Providers.QuickCheck2 (testProperty)
+import qualified Test.Framework as TF
 
 ivs :: [Interval Int]
 ivs =
@@ -71,8 +73,8 @@ removeAll2 =
       actual = [fromPair (0, 0)] `removeAll` fromPair (0, 0)
    in "[(0,0) removeAll (0,0) = []" ~: expected ~=? actual
 
-tests :: Test
-tests =
+unitTests :: Test
+unitTests =
   TestList
     [ removeTest1,
       removeTest2,
@@ -126,10 +128,6 @@ prop_length_singleton_one n = I.length (singleton n) == 1
 prop_length_from_pair :: Int -> Int -> Bool
 prop_length_from_pair n m = I.length (fromPair (n,m)) == max n m - min n m + 1
 
---------------------------
-return []
-
-runTests :: IO Bool
-runTests = do
-  lawsCheckMany [("Interval Int", laws intervalInt)]
-  $quickCheckAll
+tests :: TF.Test
+tests = TF.testGroup "Interval" $
+                map lawsToTestGroup (laws intervalInt)
