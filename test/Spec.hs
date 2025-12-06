@@ -1,6 +1,7 @@
 import qualified Common.ListTests as List
 import qualified Common.IntervalTests as Interval
 import qualified Y2025Tests.Day01 as Y2025D1
+import qualified Y2025Tests.Day02 as Y2025D2
 import qualified Common.CoordTests as Coord
 import Test.Framework (defaultMain, testGroup)
 
@@ -11,4 +12,5 @@ main = defaultMain
         , List.tests
         , Interval.tests
         , Y2025D1.tests
+        , Y2025D2.tests
         ]

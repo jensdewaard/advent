@@ -354,6 +354,7 @@ test-suite advent-test
       Y2019Tests.Day04
       Y2024Tests.Day05
       Y2025Tests.Day01
+      Y2025Tests.Day02
       Paths_advent
   hs-source-dirs:
       test

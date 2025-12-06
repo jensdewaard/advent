@@ -2,7 +2,8 @@
 {-# OPTIONS_GHC -Wno-incomplete-patterns #-}
 
 module Common.List
-  ( chunksOf,
+  ( allEqual,
+    chunksOf,
     count,
     deleteAll,
     endsWith,
@@ -36,7 +37,10 @@ import Common.Prelude
 import Data.Bifunctor (first, second)
 import Data.List (delete, isPrefixOf)
 
+-- | Turn a list into a list of lists, each of size n. 
+-- The last element in the list may be smaller.
 chunksOf :: Int -> [a] -> [[a]]
+chunksOf 0 _ = error "cannot take chunks of length 0"
 chunksOf _ [] = []
 chunksOf n rs = take n rs : chunksOf n (drop n rs)
 
@@ -246,3 +250,11 @@ sublist x y = take (y - x) . drop x
 
 zipWithNext :: [a] -> [(a,a)]
 zipWithNext as = zip as (drop 1 as)
+
+
+-- | Returns through if all elements of the list are equal.
+allEqual :: Eq a => [a] -> Bool
+allEqual [] = True
+allEqual [a] = True
+allEqual (a:b) = all (==a) b
+

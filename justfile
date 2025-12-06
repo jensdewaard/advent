@@ -17,7 +17,7 @@ run year day: build
     @advent-exe solve {{year}} {{day}}
 
 solve year day: build
-    @stack --test solve {{year}} {{day}}
+    @advent-exe solve {{year}} {{day}}
 
 test year day: build
     @advent-exe test {{year}} {{day}}
