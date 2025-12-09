@@ -6,7 +6,7 @@ import Test.Framework.Providers.HUnit
 import Test.HUnit (assertEqual, assertBool)
 
 tests :: Test
-tests = testGroup "2025/01" [
+tests = testGroup "2025/02" [
         testCase "valid 11" $ assertEqual "11 is invalid" False (valid 11)
     ,   testCase "valid 12" $ assertBool "12 is valid" (valid 12)
     ,   testCase "valid 1188511885" $ assertEqual "1188511885 is invalid" False (valid 1188511885)
