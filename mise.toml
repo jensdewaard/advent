@@ -1,0 +1,27 @@
+[tasks.build]
+run = '''
+stack build --no-run-tests
+'''
+
+[tools]
+ghcup = "latest"
+stack = "latest"
+
+[tasks.solve]
+usage = '''
+arg "<year>"
+arg "<day>"
+'''
+run = '''
+stack run solve ${usage_year} ${usage_day}
+'''
+depends = ['build']
+
+[tasks.test]
+usage = '''
+arg "<year>"
+arg "<day>"
+'''
+run = '''
+stack run test ${usage_year} ${usage_day}
+'''
