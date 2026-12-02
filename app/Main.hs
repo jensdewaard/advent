@@ -19,6 +19,7 @@ import qualified Challenges.Y2022 as Y2022
 import qualified Challenges.Y2023 as Y2023
 import qualified Challenges.Y2024 as Y2024
 import qualified Challenges.Y2025 as Y2025
+import qualified Challenges.Y2026 as Y2026
 import Data.Text (unpack, Text)
 import Options.Applicative
 import Parser (ProgramArgs (ProgramArgs), args)
@@ -52,6 +53,7 @@ getYear 2022 = Y2022.getDay
 getYear 2023 = Y2023.getDay
 getYear 2024 = Y2024.getDay
 getYear 2025 = Y2025.getDay
+getYear 2026 = Y2026.getDay
 -- getYear 2022 = Y2022.getDay
 getYear _ = error "unsupported year"
 

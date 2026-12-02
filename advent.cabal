@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.37.0.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -244,6 +244,8 @@ library
       Challenges.Y2025.Day23
       Challenges.Y2025.Day24
       Challenges.Y2025.Day25
+      Challenges.Y2026
+      Challenges.Y2026.Day01
       Common.Char
       Common.Coord
       Common.FreqMap
