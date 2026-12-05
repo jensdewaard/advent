@@ -2,36 +2,44 @@ module Challenges.Y2026.Day03 (solutionA, solutionB) where
 import Common.Prelude (solve)
 import Text.ParserCombinators.Parsec (Parser, char, (<|>))
 import Control.Arrow ((>>>))
-import Data.Map (Map, findWithDefault)
-import Common.Coord (Coord, rightN, belowN)
+import Common.Coord (Coord)
 import Common.Parsing (grid)
 import qualified Data.Map as Map
+import Data.Set (Set, member)
+import qualified Data.Set as Set
 
 solutionA :: String -> String
-solutionA = solve parser (squares >>> length)
+solutionA = solve parser (countSquares axisAligned)
 solutionB :: String -> String
-solutionB = solve parser (id)
+solutionB = solve parser (countSquares anyOrientation)
 
-parser :: Parser (Map Coord Tile)
-parser = Map.filter (==Tree) <$> grid tile where
+parser :: Parser (Set Coord)
+parser = (Set.fromList <$> Map.keys) . Map.filter (==Tree) <$> grid tile where
     tile :: Parser Tile
     tile = do
         char '.' >> return Dirt
         <|> (char '#' >> return Tree)
 
-squares :: Map Coord Tile -> [Bool]
-squares m = concatMap (\n -> Map.elems $ Map.filter id $ Map.mapWithKey (hasSquare m n) m) ns
-    where ns = [1..1000]
+squares :: Set Coord -> [Coord] -> Set (Coord, Coord)
+squares trees us = Set.fromList
+    [ (c, u)
+    | c <- Set.toList trees
+    , u <- us
+    , member (c + u) trees
+    , member (c + rot u) trees
+    , member (c + u + rot u) trees
+    ]
+    where rot (a, b) = (-b, a)
 
-hasSquare :: Map Coord Tile -> Int -> Coord -> Tile -> Bool
-hasSquare _ _ _ Dirt = False
-hasSquare m n c Tree = 
-    get (rightN n c) m == Tree
-    && get (belowN n c) m == Tree
-    && get (belowN n $ rightN n c) m == Tree
-    where
-    get :: Coord -> Map Coord Tile -> Tile
-    get = findWithDefault Dirt
+countSquares :: (Int -> [Coord]) -> Set Coord -> Int
+countSquares vs ts = Set.size (squares ts (vs bound))
+    where bound = max (maximum (Set.map fst ts)) (maximum (Set.map snd ts))
+
+axisAligned :: Int -> [Coord]
+axisAligned bound = [(n, 0) | n <- [1..bound]]
+
+anyOrientation :: Int -> [Coord]
+anyOrientation bound = [(a, b) | a <- [1..bound], b <- [0..bound - a]]
 
 data Tile where
     Tree :: Tile
