@@ -240,6 +240,7 @@ library
       Challenges.Y2026.Day02
       Challenges.Y2026.Day03
       Challenges.Y2026.Day04
+      Challenges.Y2026.Day05
       Common.Char
       Common.Coord
       Common.FreqMap

@@ -201,6 +201,7 @@ import qualified Challenges.Y2026.Day01 as Y2026_D01
 import qualified Challenges.Y2026.Day02 as Y2026_D02
 import qualified Challenges.Y2026.Day03 as Y2026_D03
 import qualified Challenges.Y2026.Day04 as Y2026_D04
+import qualified Challenges.Y2026.Day05 as Y2026_D05
 
 getDay :: Integer -> Integer -> (String -> String, String -> String)
 getDay y d = case lookup y years of
@@ -438,6 +439,7 @@ getDay y d = case lookup y years of
         , (2, (Y2026_D02.solutionA, Y2026_D02.solutionB))
         , (3, (Y2026_D03.solutionA, Y2026_D03.solutionB))
         , (4, (Y2026_D04.solutionA, Y2026_D04.solutionB))
+        , (5, (Y2026_D05.solutionA, Y2026_D05.solutionB))
         ])
 
       ]
