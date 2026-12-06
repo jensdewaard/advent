@@ -1,15 +1,29 @@
 module Challenges.Y2026.Day05 (solutionA, solutionB) where
 import Common.Prelude (solve)
 import Data.Char (digitToInt)
-import Text.ParserCombinators.Parsec (Parser, space, sepBy, string, (<|>), try, char, digit)
+import Data.List.Extra (takeEnd)
+import Text.ParserCombinators.Parsec (Parser, space, sepBy, string, (<|>), try, char, digit, sepEndBy)
 import Control.Arrow ((>>>), (&&&))
-import Common.Int (toInt, digits)
+import Common.Int (toInt, digits, digitsBase, octal)
 import Numeric (showOct)
+import Common.Search (dfsUntil, dfs)
+import Data.List (nub)
 
 solutionA :: String -> String
-solutionA = solve parser (id)
+solutionA = solve parser ((\bs -> dfs (search bs) start) >>> map (value . fst) >>> nub >>> sum)
 solutionB :: String -> String
-solutionB = solve parser (const "")
+solutionB = solve parser ((\bs -> dfs (search' bs) (map fst start)) >>> map value >>> nub >>> sum)
+
+search :: [Button] -> (Display, Int) -> [(Display, Int)]
+search _ (_, n)
+    | n >= 3 = []
+search bs (d,n) = map ((,n+1) . apply d) bs
+
+search' :: [Button] -> Display -> [Display]
+search' bs d = map (apply d) bs
+
+start :: [(Display, Int)]
+start = [(Display 0 0 0 0, 0)]
 
 data Button where
     Append :: Int -> Button
@@ -20,37 +34,35 @@ data Button where
     Backspace :: Button
     deriving (Show, Eq)
 
-
 data Display where
     Display :: Int -> Int -> Int -> Int -> Display
+    deriving (Show, Eq, Ord)
+
+press :: Button -> Int -> Int
+press (Append n) v    = 10 * v + n
+press (Multiply n) v  = v * n
+press (Divide n) v    = v `div` n
+press (Replace x y) v = toInt (map (\c -> if c == x then y else c) (digits v))
+press Octal v         = octal v
+press Backspace v     = v `div` 10
 
 apply :: Display -> Button -> Display
-apply (Display _ d2 d3 d4) (Append n)
-    = Display d2 d3 d4 n
-apply (Display d1 d2 d3 _) Backspace
-    = Display 0 d1 d2 d3
-apply (Display d1 d2 d3 d4) (Replace x y)
-    = Display
-        (if d1 == x then y else d1)
-        (if d2 == x then y else d2)
-        (if d3 == x then y else d3)
-        (if d4 == x then y else d4)
-apply (Display d1 d2 d3 d4) (Multiply n) = 
-    Display e1 e2 e3 e4 where
-        [_,e1,e2,e3,e4] = digits m
-        m = n * toInt [d1,d2,d3,d4]
-apply (Display d1 d2 d3 d4) (Divide n) =
-    Display e1 e2 e3 e4 where
-        [_,e1,e2,e3,e4] = digits m
-        m = toInt [d1, d2, d3, d4] `div` n
-apply (Display d1 d2 d3 d4) Octal = 
-    Display e1 e2 e3 e4 where
-        [_, e1, e2, e3,e4 ] = digits m
-        m = showOct $ toInt [d1,d2,d3,d4]
+apply d b = if v' > 9999 then d else mkDisplay v'
+  where v' = press b (value d)
 
+mkDisplay :: Int -> Display
+mkDisplay v = case padded of
+    [a, b, c, d] -> Display a b c d
+    _            -> Display 0 0 0 0
+  where
+    ds     = digits v
+    padded = replicate (4 - length ds) 0 ++ ds
+
+value :: Display -> Int
+value (Display a b c d) = toInt [a, b, c, d]
 
 parser :: Parser [Button]
-parser = button `sepBy` space
+parser = button `sepEndBy` space
     where
         button :: Parser Button
         button = do
