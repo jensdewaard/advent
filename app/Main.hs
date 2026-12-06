@@ -10,19 +10,11 @@ import Advent
       AoC(AoCPrompt, AoCInput, AoCSubmit),
       AoCOpts(_aCache),
       AoCUserAgent(AoCUserAgent, _auaEmail, _auaRepo), SubmitRes (SubUnknown), Part (Part1, Part2) )
-import qualified Challenges.Y2015 as Y2015
-import qualified Challenges.Y2016 as Y2016
-import qualified Challenges.Y2017 as Y2017
-import qualified Challenges.Y2018 as Y2018
-import qualified Challenges.Y2019 as Y2019
-import qualified Challenges.Y2022 as Y2022
-import qualified Challenges.Y2023 as Y2023
-import qualified Challenges.Y2024 as Y2024
-import qualified Challenges.Y2025 as Y2025
-import qualified Challenges.Y2026 as Y2026
+import qualified Challenges.Registry as Registry
 import Data.Text (unpack, Text)
 import Options.Applicative
 import Parser (ProgramArgs (ProgramArgs), args)
+import System.Process (callCommand)
 import System.CPUTime
 import System.IO
 import Text.Printf
@@ -41,21 +33,7 @@ main = runProg =<< execParser opts
         )
 
 getSol :: (Integer, Integer) -> IO (String -> String, String -> String)
-getSol (y, d) = return $ getYear y d
-
-getYear :: Integer -> Integer -> (String -> String, String -> String)
-getYear 2015 = Y2015.getDay
-getYear 2016 = Y2016.getDay
-getYear 2017 = Y2017.getDay
-getYear 2018 = Y2018.getDay
-getYear 2019 = Y2019.getDay
-getYear 2022 = Y2022.getDay
-getYear 2023 = Y2023.getDay
-getYear 2024 = Y2024.getDay
-getYear 2025 = Y2025.getDay
-getYear 2026 = Y2026.getDay
--- getYear 2022 = Y2022.getDay
-getYear _ = error "unsupported year"
+getSol (y, d) = return $ Registry.getDay y d
 
 runProg :: ProgramArgs -> IO ()
 -- runProg (Sample test year day) = getSol (test, year, day) >>= runSol >>= putStr
@@ -162,4 +140,5 @@ start year day = do
   hPutStr handle content
   hClose template
   hClose handle
+  callCommand "runghc scripts/GenRegistry.hs"
   return ()

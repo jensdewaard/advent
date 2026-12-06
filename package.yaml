@@ -47,6 +47,7 @@ dependencies:
 - matrix
 - vector
 - array
+- process
 
 ghc-options:
 - -Wall

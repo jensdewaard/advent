@@ -25,7 +25,7 @@ source-repository head
 
 library
   exposed-modules:
-      Challenges.Y2015
+      Challenges.Registry
       Challenges.Y2015.Day01
       Challenges.Y2015.Day02
       Challenges.Y2015.Day03
@@ -51,7 +51,6 @@ library
       Challenges.Y2015.Day23
       Challenges.Y2015.Day24
       Challenges.Y2015.Day25
-      Challenges.Y2016
       Challenges.Y2016.Assembunny
       Challenges.Y2016.Day01
       Challenges.Y2016.Day02
@@ -77,7 +76,6 @@ library
       Challenges.Y2016.Day22
       Challenges.Y2016.Day23
       Challenges.Y2016.Day24
-      Challenges.Y2017
       Challenges.Y2017.Day01
       Challenges.Y2017.Day02
       Challenges.Y2017.Day03
@@ -103,7 +101,6 @@ library
       Challenges.Y2017.Day23
       Challenges.Y2017.Day24
       Challenges.Y2017.Day25
-      Challenges.Y2018
       Challenges.Y2018.Day01
       Challenges.Y2018.Day02
       Challenges.Y2018.Day03
@@ -129,7 +126,6 @@ library
       Challenges.Y2018.Day23
       Challenges.Y2018.Day24
       Challenges.Y2018.Day25
-      Challenges.Y2019
       Challenges.Y2019.Day01
       Challenges.Y2019.Day02
       Challenges.Y2019.Day03
@@ -148,7 +144,6 @@ library
       Challenges.Y2019.Day16
       Challenges.Y2019.Day17
       Challenges.Y2019.Day18
-      Challenges.Y2022
       Challenges.Y2022.Day01
       Challenges.Y2022.Day02
       Challenges.Y2022.Day03
@@ -166,7 +161,6 @@ library
       Challenges.Y2022.Day15
       Challenges.Y2022.Day16
       Challenges.Y2022.Day17
-      Challenges.Y2023
       Challenges.Y2023.Day01
       Challenges.Y2023.Day02
       Challenges.Y2023.Day03
@@ -192,7 +186,6 @@ library
       Challenges.Y2023.Day23
       Challenges.Y2023.Day24
       Challenges.Y2023.Day25
-      Challenges.Y2024
       Challenges.Y2024.Day01
       Challenges.Y2024.Day02
       Challenges.Y2024.Day03
@@ -218,7 +211,6 @@ library
       Challenges.Y2024.Day23
       Challenges.Y2024.Day24
       Challenges.Y2024.Day25
-      Challenges.Y2025
       Challenges.Y2025.Day01
       Challenges.Y2025.Day02
       Challenges.Y2025.Day03
@@ -244,10 +236,10 @@ library
       Challenges.Y2025.Day23
       Challenges.Y2025.Day24
       Challenges.Y2025.Day25
-      Challenges.Y2026
       Challenges.Y2026.Day01
       Challenges.Y2026.Day02
       Challenges.Y2026.Day03
+      Challenges.Y2026.Day04
       Common.Char
       Common.Coord
       Common.FreqMap
@@ -294,6 +286,7 @@ library
     , optparse-applicative
     , parsec
     , pqueue
+    , process
     , pureMD5
     , quickcheck-classes
     , scientific
@@ -332,6 +325,7 @@ executable advent-exe
     , optparse-applicative
     , parsec
     , pqueue
+    , process
     , pureMD5
     , quickcheck-classes
     , scientific
@@ -386,6 +380,7 @@ test-suite advent-test
     , optparse-applicative
     , parsec
     , pqueue
+    , process
     , pureMD5
     , quickcheck-classes
     , scientific

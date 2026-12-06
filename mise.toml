@@ -25,3 +25,12 @@ arg "<day>"
 run = '''
 stack run test ${usage_year} ${usage_day}
 '''
+
+[tasks.start]
+usage = '''
+arg "<year>"
+arg "<day>"
+'''
+run = '''
+stack run start ${usage_year} ${usage_day}
+'''
