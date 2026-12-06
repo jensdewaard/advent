@@ -50,6 +50,7 @@ import qualified Challenges.Y2016.Day21 as Y2016_D21
 import qualified Challenges.Y2016.Day22 as Y2016_D22
 import qualified Challenges.Y2016.Day23 as Y2016_D23
 import qualified Challenges.Y2016.Day24 as Y2016_D24
+import qualified Challenges.Y2016.Day25 as Y2016_D25
 import qualified Challenges.Y2017.Day01 as Y2017_D01
 import qualified Challenges.Y2017.Day02 as Y2017_D02
 import qualified Challenges.Y2017.Day03 as Y2017_D03
@@ -265,6 +266,7 @@ getDay y d = case lookup y years of
         , (22, (Y2016_D22.solutionA, Y2016_D22.solutionB))
         , (23, (Y2016_D23.solutionA, Y2016_D23.solutionB))
         , (24, (Y2016_D24.solutionA, Y2016_D24.solutionB))
+        , (25, (Y2016_D25.solutionA, Y2016_D25.solutionB))
         ])
 
       ,       (2017,

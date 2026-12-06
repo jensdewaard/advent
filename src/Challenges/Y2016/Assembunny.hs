@@ -1,4 +1,4 @@
-module Challenges.Y2016.Assembunny (runProgram, mkProgram, Instruction, parseInstructionSet, a_) where
+module Challenges.Y2016.Assembunny (runProgram, mkProgram, Instruction, outputs, parseInstructionSet, a_) where
 import Common.Parsing (int)
 import Data.Map (Map)
 import Data.Maybe (isJust, fromJust)
@@ -11,19 +11,35 @@ runProgram ps@ProgramState{ptr = p} =
     if p >= length (ins ps) || p < 0
        then ps
        else let ps' = exec (ins ps !! p) ps in runProgram ps'
+    
+step :: ProgramState -> Maybe (Maybe Int, ProgramState)
+step m
+    | ptr m >= length (ins m) || ptr m < 0 = Nothing
+    | otherwise = Just (emitted, exec (ins m !! ptr m) m)
+  where emitted = case ins m !! ptr m of
+                    OutReg op -> Just (memory m Map.! op)
+                    OutVal x -> Just x
+                    _      -> Nothing
 
 mkProgram :: [Int] -> [Instruction] -> ProgramState
 mkProgram mems instructions = ProgramState {
     ptr = 0,
     ins = instructions,
+    outs = [],
     memory = Map.fromList $ zip [A,B,C,D] mems
     }
 
 data ProgramState = ProgramState {
     ptr :: Int,
     ins :: [Instruction],
+    outs :: [Int],
     memory :: Map Register Int
     } deriving (Eq, Show)
+
+outputs :: ProgramState -> [Int]
+outputs st = case step st of
+    Nothing        -> []
+    Just (mo, st') -> maybe (outputs st') (: outputs st') mo
 
 data Register = A | B | C | D deriving (Eq, Ord, Show)
 data Instruction = Increment Register
@@ -37,12 +53,22 @@ data Instruction = Increment Register
     | JumpNotZeroInv1 Register Register
     | JumpNotZeroInv2 Int Register
     | Toggle Register
+    | OutReg Register
+    | OutVal Int
     deriving (Eq, Ord, Show)
 
 noop :: ProgramState -> ProgramState
 noop m = m { ptr = succ $ ptr m }
 
 exec :: Instruction -> ProgramState -> ProgramState
+exec (OutReg r) m = m {
+    ptr = succ (ptr m),
+    outs = outs m ++ [memory m Map.! r]
+}
+exec (OutVal n) m = m {
+    ptr = succ (ptr m),
+    outs = outs m ++ [n]
+}
 exec (Increment r) m = m {
     ptr = succ $ ptr m,
     memory = Map.adjust succ r (memory m)
@@ -89,6 +115,8 @@ toggle (CopyReg         r s) = JumpNotZeroInv1 r s
 toggle (CopyVal         v r) = JumpNotZeroInv2 v r
 toggle (CopyInv1        v n) = JumpNotZeroVal v n
 toggle (CopyInv2        r n) = JumpNotZeroReg r n
+toggle (OutReg r) = OutReg r
+toggle (OutVal n) = OutVal n
 
 instruction :: Parser Instruction
 instruction =
@@ -126,6 +154,15 @@ instruction =
         CopyVal v <$> register)
     <|> try (do
         _ <- string "tgl "; Toggle <$> register)
+    <|> try (do
+        _ <- string "out "
+        OutReg <$> register
+        )
+    <|> try (do
+        _ <- string "out "
+        OutVal <$> int
+        )
+
 
 
 register :: Parser Register
